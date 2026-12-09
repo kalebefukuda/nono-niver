@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Botao, Surgir } from '../componentes/Basicos'
 import type { PropsEtapa } from './comum'
@@ -7,11 +7,32 @@ export function Carta({ c, aoConcluir }: PropsEtapa) {
   const k = c.carta
   const reduzir = useReducedMotion()
   const [aberta, setAberta] = useState(false)
+  const papel = useRef<HTMLElement>(null)
 
   // cada parágrafo aparece como tinta secando, um depois do outro
   const intervalo = reduzir ? 0 : 1.1
   const inicio = reduzir ? 0 : 0.9
   const fimTexto = inicio + (k.paragrafos.length + 1) * intervalo
+
+  // Se a carta for maior que o papel, ele rola sozinho acompanhando a tinta,
+  // para ninguém tocar em "Continuar" sem ter visto o fim e a assinatura.
+  useEffect(() => {
+    if (!aberta || reduzir) return
+    // mesma ordem dos filhos do papel: saudação, parágrafos, despedida, assinatura
+    const atrasos = [inicio, ...k.paragrafos.map((_, i) => inicio + i * intervalo), inicio + k.paragrafos.length * intervalo, fimTexto]
+    const timers = atrasos.map((atraso, j) =>
+      setTimeout(() => {
+        const el = papel.current
+        const alvo = el?.children[j]
+        if (!el || !alvo) return
+        // 44px de folga: o trecho fica acima do esmaecido do rodapé
+        const falta = alvo.getBoundingClientRect().bottom - el.getBoundingClientRect().bottom + 44
+        if (falta > 0) el.scrollBy({ top: falta, behavior: 'smooth' })
+      }, atraso * 1000 + 250),
+    )
+    return () => timers.forEach(clearTimeout)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [aberta, reduzir])
 
   if (!aberta) {
     return (
@@ -48,6 +69,7 @@ export function Carta({ c, aoConcluir }: PropsEtapa) {
     <>
       <p className="kicker">{k.kicker}</p>
       <motion.article
+        ref={papel}
         className="carta-papel"
         initial={reduzir ? { opacity: 0 } : { opacity: 0, scaleY: 0.35 }}
         animate={{ opacity: 1, scaleY: 1 }}
