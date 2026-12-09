@@ -1,0 +1,24 @@
+# Dependências e build
+node_modules/
+dist/
+.vite/
+
+# Ambiente e segredos (nunca versionar)
+.env
+.env.*
+!.env.example
+
+# Fotos originais em alta resolução ficam só na máquina local;
+# o repositório recebe apenas as versões otimizadas para web
+_originais/
+
+# Hospedagem
+.vercel/
+.netlify/
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
