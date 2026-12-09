@@ -53,15 +53,15 @@ export const conteudo: Conteudo = {
 
   quiz: {
     kicker: 'Missão nº 2',
-    titulo: 'Quanto você me conhece?',
-    // TROCAR pelas suas perguntas, opções e réplicas
+    titulo: 'Três perguntas rápidas.',
+    // Não existe resposta errada: cada opção só tem a sua réplica. Troque à vontade.
     perguntas: [
       {
-        pergunta: 'Quem dos dois é mais teimoso?',
+        pergunta: 'Qual o jeito perfeito de passar o aniversário?',
         opcoes: [
-          { texto: 'Eu', resposta: 'Pelo menos você admite.' },
-          { texto: 'Você', resposta: 'Vou fingir que não li isso.' },
-          { texto: 'Empate técnico', resposta: 'Diplomática. Gostei.' },
+          { texto: 'Saindo pra comemorar', resposta: 'Anotado. Você escolhe o lugar.' },
+          { texto: 'Em casa, sem pressa', resposta: 'Também vale. O dia é seu.' },
+          { texto: 'Comendo muito', resposta: 'Essa é fácil de resolver.' },
         ],
       },
       {
@@ -72,16 +72,16 @@ export const conteudo: Conteudo = {
         ],
       },
       {
-        pergunta: 'Se a gente fosse um filme, seria…',
+        pergunta: 'A melhor parte do aniversário é…',
         opcoes: [
-          { texto: 'Comédia romântica', resposta: 'Com mais comédia do que romance, às vezes.' },
-          { texto: 'Romance', resposta: 'Gostei da sua versão.' },
-          { texto: 'Comédia', resposta: 'Justo.' },
+          { texto: 'O bolo', resposta: 'O bolo é sagrado mesmo.' },
+          { texto: 'Os presentes', resposta: 'Calma. Ainda tem coisa vindo.' },
+          { texto: 'Os parabéns', resposta: 'Então se prepara, que vão ser muitos.' },
         ],
       },
     ],
     botaoProxima: 'Próxima',
-    fechamento: 'Aprovada com louvor. Não que tivesse como reprovar.',
+    fechamento: 'Missão cumprida.',
     botao: 'Continuar',
   },
 
