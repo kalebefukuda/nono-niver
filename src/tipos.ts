@@ -28,8 +28,6 @@ export type Foto = {
 
 export type Conteudo = {
   nomes: { apelido: string; eu: string }
-  /** Início do namoro, no formato AAAA-MM-DD */
-  inicioNamoro: string
   flores: {
     /** Use {n} e {total} */
     legenda: string
@@ -80,11 +78,10 @@ export type Conteudo = {
   memorias: {
     kicker: string
     instrucao: string
+    /** Da mais antiga para a mais recente: a primeira da lista aparece primeiro */
     fotos: Foto[]
     botaoRevelar: string
     botaoProxima: string
-    /** Use {dias} para o número de dias desde o início do namoro */
-    fechamento: string
     botao: string
   }
   carta: {

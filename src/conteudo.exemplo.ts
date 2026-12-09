@@ -9,7 +9,6 @@ import type { Conteudo } from './tipos'
 
 export const conteudo: Conteudo = {
   nomes: { apelido: 'Apelido', eu: 'Seu nome' }, // TROCAR
-  inicioNamoro: '2026-01-01', // TROCAR: AAAA-MM-DD
 
   flores: {
     legenda: 'Mais uma flor no buquê',
@@ -103,16 +102,15 @@ export const conteudo: Conteudo = {
   memorias: {
     kicker: 'Algumas memórias',
     instrucao: 'Toque na foto para revelar. Arraste para o lado para ver a próxima.',
+    // Ordem: da mais antiga para a mais recente (a primeira da lista aparece primeiro).
     // TROCAR: rode `npm run fotos` e cole aqui o que ele imprimir
     fotos: [
       { alt: 'Foto 1', legenda: 'Legenda da foto 1' },
       { alt: 'Foto 2', legenda: 'Legenda da foto 2' },
       { alt: 'Foto 3', legenda: 'Legenda da foto 3' },
-      { alt: 'Foto 4', legenda: 'Legenda da foto 4' },
     ],
     botaoRevelar: 'Revelar',
     botaoProxima: 'Próxima foto',
-    fechamento: '{dias} dias desde [a data]. E contando.', // TROCAR
     botao: 'Continuar',
   },
 

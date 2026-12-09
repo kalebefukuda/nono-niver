@@ -37,14 +37,6 @@ export function vibrar(padrao: number | number[]) {
   }
 }
 
-/** Dias inteiros entre uma data AAAA-MM-DD e hoje, no fuso do aparelho. */
-export function diasDesde(iso: string, hoje = new Date()): number {
-  const [ano, mes, dia] = iso.split('-').map(Number)
-  const inicio = new Date(ano, mes - 1, dia)
-  const agora = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate())
-  return Math.max(0, Math.round((agora.getTime() - inicio.getTime()) / 86_400_000))
-}
-
 export function preencher(modelo: string, valores: Record<string, string | number>) {
   return modelo.replace(/\{(\w+)\}/g, (_, chave: string) => String(valores[chave] ?? ''))
 }
