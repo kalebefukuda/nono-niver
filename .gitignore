@@ -30,3 +30,6 @@ public/fotos/
 
 # Configuração local do editor/agente
 .claude/
+
+# QR code e outros arquivos de entrega (contêm o endereço do site)
+entrega/

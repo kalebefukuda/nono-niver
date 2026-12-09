@@ -44,5 +44,10 @@ porque o conteúdo não está no repositório:
 npm run publicar
 ```
 
+Para a prévia do link (WhatsApp, iMessage) usar o endereço completo da imagem, copie `.env.example`
+para `.env.local` e preencha `VITE_SITE_URL` com o endereço publicado. O endereço fica fora do
+repositório de propósito: ter o link é o que dá acesso à página. Pelo mesmo motivo, o QR code do
+cartão fica em `entrega/`, que também não vai para o git.
+
 `vercel.json` define cabeçalhos de segurança (CSP restrita, HSTS, `frame-ancestors 'none'`,
 `Permissions-Policy`) e `noindex`. Não há analytics, cookies nem chamadas a terceiros.
