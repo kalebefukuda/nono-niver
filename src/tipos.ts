@@ -55,17 +55,7 @@ export type Conteudo = {
     titulo: string
     texto: string
     botaoFeito: string
-    fiscal: {
-      aviso: string
-      kicker: string
-      pergunta: string
-      aprovar: string
-      bis: string
-      respostasBis: string[]
-      botaoBisFeito: string
-      semMaisBis: string
-      carimbo: string
-    }
+    carimbo: string
     concluido: string
     botao: string
   }

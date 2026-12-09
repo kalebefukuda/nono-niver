@@ -514,7 +514,7 @@ button {
 }
 
 /* ------------------------------------------------------------------
-   Carimbo do fiscal
+   Carimbo de aprovado
    ------------------------------------------------------------------ */
 .carimbo {
   display: inline-block;
@@ -534,12 +534,6 @@ button {
   mask-size: 180px;
 }
 
-.aviso-fiscal {
-  margin: 0 0 18px;
-  font-style: italic;
-  font-size: 18px;
-  color: var(--tinta-suave);
-}
 
 /* ------------------------------------------------------------------
    Polaroids
