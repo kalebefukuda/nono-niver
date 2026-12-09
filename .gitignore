@@ -22,3 +22,11 @@ Thumbs.db
 .vscode/
 .idea/
 *.log
+
+# Conteúdo pessoal: o repositório é público, então nada disso sobe.
+# Ficam só nesta máquina e vão para o ar só pelo `npm run publicar`.
+src/conteudo.ts
+public/fotos/
+
+# Configuração local do editor/agente
+.claude/

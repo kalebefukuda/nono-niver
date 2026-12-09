@@ -1,0 +1,33 @@
+{
+  "name": "nono-niver",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "preparar": "node scripts/preparar-conteudo.mjs",
+    "predev": "npm run preparar",
+    "dev": "vite",
+    "predev:celular": "npm run preparar",
+    "dev:celular": "vite --host",
+    "prebuild": "npm run preparar",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "fotos": "node scripts/otimizar-fotos.mjs",
+    "publicar": "npx vercel@68.9.0 build --prod && npx vercel@68.9.0 deploy --prebuilt --prod"
+  },
+  "dependencies": {
+    "@fontsource/eb-garamond": "5.3.1",
+    "@fontsource/pinyon-script": "5.3.1",
+    "motion": "15.0.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "sharp": "0.35.6",
+    "typescript": "5.9.3",
+    "vite": "8.4.2"
+  }
+}
